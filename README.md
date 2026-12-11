@@ -21,6 +21,12 @@ mostly made by intuition. The most pressing example is mined forests in Ukraine,
 This project turns the question "where do we cut a firebreak if we cannot reach the fire?" into a graph
 problem that can be solved exactly, and shows the answer on a map.
 
+## Running on itch.io
+
+Open <https://gosha-xe1ox.itch.io/firebreak-planner> in desktop Chrome or Firefox and press **Run game** if the page shows it.
+Use the **fullscreen button** under the app for the best view (the app is laid out for 1280 × 800).
+Maps you save there stay in your own browser.
+
 ## Running the project locally
 
 Requirements: **Node.js 20.19+ or 22.12+** (developed with Node 24) and npm. No runtime dependencies: the app
@@ -42,14 +48,6 @@ npm run package      # build + firebreak-planner.zip with the contents of dist/ 
 
 The built site is fully static: no server, no network calls, no accounts. It works in desktop Chrome and Firefox.
 
-### Publishing on itch.io
-
-1. `npm run package` creates `firebreak-planner.zip` (with `index.html` at the root of the archive).
-2. On itch.io: *Create new project* → *Kind of project*: **HTML** → upload the zip → tick
-   **"This file will be played in the browser"**.
-3. Embed options: viewport **1280 × 800**, **fullscreen button** on.
-
-`vite.config.ts` uses `base: './'` (relative paths), which itch.io needs.
 
 ## How to use
 
