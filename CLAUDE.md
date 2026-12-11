@@ -1,4 +1,4 @@
-# Firebreak Planner
+# Firebreak planner
 
 Browser tool for planning firebreaks (mineralized strips) when firefighters cannot reach the fire
 (mined forests, radiation zones, no roads). It simulates wildfire spread on a grid and finds the
@@ -10,7 +10,7 @@ Scope is fixed to the MVP below. Prefer simple, working code over generality.
 
 ## Context docs
 
-- `docs/problem.md` — problem, solution and value of the project (Ukrainian). Read it when writing the README,
+- `docs/problem.md` — problem, MVP solution and value of the project (Ukrainian). Read it when writing the README,
   the itch.io page, in-app texts or anything about the project's purpose.
 - `docs/features.md` — MVP feature list (Ukrainian). If it differs from this file, **CLAUDE.md wins**.
 - Not loaded automatically; open them only when the task needs them.
@@ -183,7 +183,7 @@ Scenarios: `mined-forest.json` ("Mined forest near a village", opens on start) a
 
 `npm run package` = `npm run build` + `firebreak-planner.zip` in the project root with the **contents** of `dist/`
 (`index.html` at the zip root; needs the `zip` command). Upload it to itch.io as an HTML project,
-"played in the browser", viewport 1280x800, fullscreen button on. `public/test.js` is copied to `dist/` unchanged.
+"played in the browser", viewport 1280x800, fullscreen button on. Live page: https://gosha-xe1ox.itch.io/firebreak-planner. `public/test.js` is copied to `dist/` unchanged.
 
 ## Working style
 
