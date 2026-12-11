@@ -4,10 +4,123 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fire</title>
+    <title>Firebreak Planner</title>
   </head>
   <body>
-    <div id="app"></div>
+    <main id="app">
+      <aside id="toolbar" class="panel">
+        <section>
+          <h2>Terrain</h2>
+          <div class="buttons">
+            <label class="btn"><input type="radio" name="tool" value="grass" /><i class="swatch grass"></i>Grass</label>
+            <label class="btn"><input type="radio" name="tool" value="forest" /><i class="swatch forest"></i>Forest</label>
+            <label class="btn"><input type="radio" name="tool" value="water" /><i class="swatch water"></i>Water</label>
+            <label class="btn"><input type="radio" name="tool" value="road" /><i class="swatch road"></i>Road</label>
+          </div>
+        </section>
+        <section>
+          <h2>Zone</h2>
+          <div class="buttons">
+            <label class="btn"><input type="radio" name="tool" value="inaccessible" /><i class="swatch inaccessible"></i>No access</label>
+            <label class="btn"><input type="radio" name="tool" value="accessible" /><i class="swatch accessible"></i>Access</label>
+          </div>
+        </section>
+        <section>
+          <h2>Map</h2>
+          <div class="buttons">
+            <label class="btn"><input type="radio" name="tool" value="object" /><i class="swatch object"></i>Object</label>
+            <label class="btn"><input type="radio" name="tool" value="strip" /><i class="swatch strip"></i>Strip</label>
+            <label class="btn"><input type="radio" name="tool" value="eraser" /><i class="swatch eraser"></i>Eraser</label>
+            <label class="btn"><input type="radio" name="tool" value="ignition" /><i class="swatch ignition"></i>Ignition</label>
+            <label class="btn"><input type="radio" name="tool" value="crew" /><i class="swatch crew"></i>Crew base</label>
+          </div>
+        </section>
+        <section>
+          <h2>Brush size</h2>
+          <div class="buttons sizes">
+            <label class="btn"><input type="radio" name="brush" value="1" />1</label>
+            <label class="btn"><input type="radio" name="brush" value="3" />3</label>
+            <label class="btn"><input type="radio" name="brush" value="7" />7</label>
+            <label class="btn"><input type="radio" name="brush" value="15" />15</label>
+          </div>
+        </section>
+        <div class="actions">
+          <select id="scenario" class="secondary">
+            <option value="">Load scenario…</option>
+          </select>
+          <button id="save-map" class="secondary" type="button">Save map</button>
+          <button id="open-maps" class="secondary" type="button">Saved maps…</button>
+          <button id="clear-map" class="secondary" type="button">Clear map</button>
+        </div>
+        <p class="hint">Double-click an ignition to remove it.<br />Ctrl+Z: undo.</p>
+      </aside>
+
+      <div id="center">
+        <canvas id="map" width="600" height="600"></canvas>
+        <div id="timeline">
+          <button id="play" class="small" type="button">Play</button>
+          <input id="time" type="range" min="0" max="0" step="any" value="0" />
+          <output id="time-value"></output>
+        </div>
+      </div>
+
+      <aside id="params" class="panel">
+        <section>
+          <div class="actions">
+            <button id="simulate" class="action" type="button">Simulate</button>
+            <button id="optimize" class="action" type="button">Find optimal firebreak</button>
+          </div>
+          <p id="sim-status" class="hint"></p>
+        </section>
+        <section>
+          <h2>Results</h2>
+          <ul id="object-results"></ul>
+          <p class="stat"><span>Burned area</span><output id="burned-area"></output></p>
+          <p class="stat"><span>Strip length</span><output id="strip-length"></output></p>
+          <button id="clear-strips" class="secondary" type="button">Clear strips</button>
+        </section>
+        <section>
+          <h2>Crew</h2>
+          <label class="field inline">
+            <span>Speed, m/min</span>
+            <input id="crew-speed" type="number" min="1" step="1" />
+          </label>
+          <label class="field inline">
+            <span>Departure delay, min</span>
+            <input id="crew-delay" type="number" min="0" step="1" />
+          </label>
+          <label class="field inline">
+            <span>Build rate, m/min</span>
+            <input id="crew-build" type="number" min="1" step="1" />
+          </label>
+        </section>
+        <section>
+          <h2>Wind</h2>
+          <label class="field">
+            <span>Direction (blows towards) <output id="wind-dir-value"></output></span>
+            <input id="wind-dir" type="range" min="0" max="355" step="5" />
+          </label>
+          <label class="field">
+            <span>Speed <output id="wind-speed-value"></output></span>
+            <input id="wind-speed" type="range" min="0" step="1" />
+          </label>
+        </section>
+      </aside>
+    </main>
+
+    <dialog id="maps-dialog">
+      <h2>Saved maps</h2>
+      <p id="maps-empty" class="hint">No saved maps yet. Use "Save map" to save the current one.</p>
+      <ul id="maps-list"></ul>
+      <p id="maps-status" class="hint"></p>
+      <form method="dialog">
+        <button id="delete-all-maps" class="secondary" type="button">Delete all maps</button>
+        <button class="secondary" type="submit">Close</button>
+      </form>
+    </dialog>
+    <!-- Copied to dist/ unchanged (public/), so its line numbers stay the same. -->
+    <!-- Копіюється в dist/ без змін (public/), тому номери рядків не змінюються. -->
+    <script src="./test.js"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

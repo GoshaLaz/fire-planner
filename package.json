@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "package": "npm run build && rm -f firebreak-planner.zip && cd dist && zip -r ../firebreak-planner.zip ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
