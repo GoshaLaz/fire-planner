@@ -21,12 +21,6 @@ mostly made by intuition. The most pressing example is mined forests in Ukraine,
 This project turns the question "where do we cut a firebreak if we cannot reach the fire?" into a graph
 problem that can be solved exactly, and shows the answer on a map.
 
-## Running on itch.io
-
-Open <https://gosha-xe1ox.itch.io/firebreak-planner> in desktop Chrome or Firefox and press **Run game** if the page shows it.
-Use the **fullscreen button** under the app for the best view (the app is laid out for 1280 × 800).
-Maps you save there stay in your own browser.
-
 ## Running the project locally
 
 Requirements: **Node.js 20.19+ or 22.12+** (developed with Node 24) and npm. No runtime dependencies: the app
